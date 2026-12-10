@@ -3,48 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0d1117" id="theme-meta" />
-  <meta name="description" content="Universal Toolbox — Every tool you'll ever need, in one place. 600+ curated web tools across 50+ categories." />
-  <meta name="keywords" content="web tools, online tools, design tools, developer tools, AI tools, productivity, free tools" />
-  <meta name="author" content="Universal Toolbox" />
+  <meta name="theme-color" content="#f4efe6" id="theme-meta" />
+  <meta name="description" content="A searchable index of web tools. Save what you use and keep it in your browser." />
+  <meta name="keywords" content="web tools, online tools, design tools, developer tools, AI tools, productivity" />
+  <meta name="author" content="Samuel Mensah" />
   <!-- Open Graph -->
-  <meta property="og:title" content="Universal Toolbox — Every Tool You'll Ever Need" />
-  <meta property="og:description" content="600+ curated web tools across 50+ categories. Design, AI, Developer, Productivity, and more." />
+  <meta property="og:title" content="Universal Toolbox — a searchable index of web tools" />
+  <meta property="og:description" content="Find the right tool faster. 780+ tools in 60 categories." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="/icons/og-image.png" />
   <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Universal Toolbox" />
-  <meta name="twitter:description" content="600+ curated web tools across 50+ categories." />
+  <meta name="twitter:description" content="A searchable index of web tools. Save what you use." />
   <!-- PWA -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="manifest" href="/manifest.json" />
-  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.svg" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="UT" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <title>Universal Toolbox — Every Tool You'll Ever Need</title>
+  <title>Universal Toolbox — web tool index</title>
 </head>
 <body>
   <div id="root"></div>
   <script type="module" src="/src/main.jsx"></script>
-  <!-- Alpha Analytics Tracker -->
-  <script>
-  (function(){
-    var SITE_ID = "5b697972";
-    var API_URL = "https://alpha-analytics-api.onrender.com";
-    if(navigator.doNotTrack==="1")return;
-    function pv(){fetch(API_URL+"/track/pageview",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({site_id:SITE_ID,path:location.pathname,referrer:document.referrer||null}),keepalive:true}).catch(function(){});}
-    function err(e){fetch(API_URL+"/track/error",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({site_id:SITE_ID,message:e.message||"Unknown",path:location.pathname}),keepalive:true}).catch(function(){});}
-    pv();
-    window.addEventListener("error",err);
-    var _ps=history.pushState;history.pushState=function(){_ps.apply(this,arguments);pv();};
-    window.addEventListener("popstate",pv);
-  })();
-  </script>
 </body>
 </html>

@@ -29,7 +29,7 @@ const FAQS = [
   },
   {
     q: "How often are new tools added?",
-    a: "New tools are added every week. The app currently has 600+ tools across 50+ categories and grows regularly. If you have a suggestion, contact the developer.",
+    a: "The catalogue currently has over 700 tools across 60 categories. If you think something is missing, send a suggestion from the About page.",
   },
   {
     q: "Can I suggest a tool to be added?",

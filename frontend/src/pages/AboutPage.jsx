@@ -1,6 +1,7 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
+import { useApp } from "../context/AppContext";
 
 const PROJECTS = [
   {
@@ -13,9 +14,9 @@ const PROJECTS = [
   },
   {
     name: "Universal Toolbox",
-    url: "http://localhost:5173",
-    repo: "https://github.com/alpha-1-design",
-    desc: "600+ curated web tools across 50+ categories. A PWA that works on any device, any browser, with dark/light mode, bookmarks, collections, and inline previews.",
+    url: "https://universal-toolbox.vercel.app",
+    repo: "https://github.com/alpha-1-design/universal-toolbox",
+    desc: "A searchable index of web tools, with saved tools and collections kept on your device.",
     tags: ["PWA", "React", "Tools", "Open Source"],
     color: "#388bfd",
   },
@@ -54,6 +55,7 @@ const LINKS = [
 
 export default function AboutPage() {
   const navigate = useNavigate();
+  const { tools, categories } = useApp();
 
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.2 }}
@@ -79,8 +81,7 @@ export default function AboutPage() {
           @alpha-1-design · Full-Stack Developer & Designer
         </p>
         <p style={{ margin: "0 0 20px", fontSize: 13, color: "var(--text2)", lineHeight: 1.7, maxWidth: 520, marginLeft: "auto", marginRight: "auto" }}>
-          I build open-source tools that respect your privacy and make the web more accessible.
-          Focused on clean UI, security, and tools that actually help people.
+          I build apps and small web tools. Most of them start because I wanted something simpler than what was already out there.
         </p>
 
         {/* Social links */}
@@ -140,12 +141,10 @@ export default function AboutPage() {
       </h2>
       <div className="card" style={{ padding: 20 }}>
         <p style={{ margin: "0 0 10px", fontSize: 13, color: "var(--text2)", lineHeight: 1.7 }}>
-          Universal Toolbox was built to solve a simple problem: too many great web tools, scattered across
-          too many bookmarks. This app brings 600+ curated tools into one clean, fast, and private interface.
+          I built this because good web tools were getting lost in bookmarks. Universal Toolbox puts {tools.length} tools in {categories.length} categories into one searchable index.
         </p>
         <p style={{ margin: "0 0 10px", fontSize: 13, color: "var(--text2)", lineHeight: 1.7 }}>
-          New tools are added every week. No accounts needed. No tracking. Your bookmarks and collections
-          live entirely on your device.
+          There is no account. Saved tools and collections stay in this browser.
         </p>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 4 }}>
           {["React","Vite","Framer Motion","PWA","Open Source","MIT License"].map(t => (

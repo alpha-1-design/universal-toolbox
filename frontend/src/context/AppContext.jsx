@@ -16,7 +16,7 @@ export function AppProvider({ children }) {
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", dark);
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#0d1117" : "#ffffff");
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#11110f" : "#f4efe6");
     localStorage.setItem("utb_theme", dark ? "dark" : "light");
   }, [dark]);
 

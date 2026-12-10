@@ -28,7 +28,7 @@ export function CategoryPage() {
   const { tools, categories } = useApp();
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState("all");
-  const [sort, setSort] = useState("rating");
+  const [sort, setSort] = useState("featured");
   const [loading, setLoading] = useState(true);
   const cat = categories.find(c => c.id === id);
 
@@ -44,8 +44,8 @@ export function CategoryPage() {
     if (filter === "paid") r = r.filter(t => !t.free);
     if (filter === "featured") r = r.filter(t => t.featured);
     if (query.trim()) { const q = query.toLowerCase(); r = r.filter(t => t.name.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q)); }
-    if (sort === "rating") r.sort((a, b) => b.rating - a.rating);
-    if (sort === "reviews") r.sort((a, b) => b.reviews - a.reviews);
+    if (sort === "featured") r.sort((a, b) => Number(b.featured) - Number(a.featured) || b.id - a.id);
+    if (sort === "newest") r.sort((a, b) => b.id - a.id);
     if (sort === "name") r.sort((a, b) => a.name.localeCompare(b.name));
     return r;
   }, [tools, id, filter, query, sort]);
@@ -75,8 +75,8 @@ export function CategoryPage() {
             style={{ fontSize: 12, textTransform: "capitalize" }} onClick={() => setFilter(f)}>{f}</button>
         ))}
         <select className="input" style={{ maxWidth: 130, fontSize: 12 }} value={sort} onChange={e => setSort(e.target.value)}>
-          <option value="rating">Top Rated</option>
-          <option value="reviews">Most Reviews</option>
+          <option value="featured">Featured first</option>
+          <option value="newest">Newest first</option>
           <option value="name">A–Z</option>
         </select>
       </div>
@@ -106,7 +106,7 @@ export function ToolPage() {
 
   const bm = isBookmarked(tool.id);
   const cat = categories.find(c => c.id === tool.category);
-  const related = tools.filter(t => t.category === tool.category && t.id !== tool.id).sort((a, b) => b.rating - a.rating).slice(0, 4);
+  const related = tools.filter(t => t.category === tool.category && t.id !== tool.id).sort((a, b) => Number(b.featured) - Number(a.featured) || b.id - a.id).slice(0, 4);
 
   const handleCollection = () => {
     if (!collections.length) { const n = prompt("New collection name:"); if (n?.trim()) { const c = addCollection(n.trim()); addToCollection(c.id, tool.id); } }
@@ -150,14 +150,8 @@ export function ToolPage() {
               </div>
             </div>
             <p style={{ margin: "0 0 14px", fontSize: 13, color: "var(--text2)", lineHeight: 1.7 }}>{tool.desc}</p>
-            <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8 }}>
-              <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="#d29922" stroke="#d29922" strokeWidth="1">
-                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
-                </svg>
-                <span style={{ fontSize: 13, fontWeight: 700, color: "var(--text)" }}>{tool.rating}</span>
-                <span style={{ fontSize: 12, color: "var(--text3)" }}>({tool.reviews.toLocaleString()} reviews)</span>
-              </div>
+            <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 6 }}>
+              <span className="catalog-meta" style={{ marginRight: 4 }}>Tags</span>
               {tool.tags.map(tag => <span key={tag} className="tag">{tag}</span>)}
             </div>
           </div>
@@ -202,7 +196,7 @@ export function BrowsePage() {
   const [query, setQuery] = useState("");
   const [cat, setCat] = useState("all");
   const [filter, setFilter] = useState("all");
-  const [sort, setSort] = useState("rating");
+  const [sort, setSort] = useState("featured");
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -218,8 +212,8 @@ export function BrowsePage() {
     if (filter === "paid") r = r.filter(t => !t.free);
     if (filter === "featured") r = r.filter(t => t.featured);
     if (query.trim()) { const q = query.toLowerCase(); r = r.filter(t => t.name.toLowerCase().includes(q) || t.tags.some(g => g.includes(q))); }
-    if (sort === "rating") r.sort((a, b) => b.rating - a.rating);
-    if (sort === "reviews") r.sort((a, b) => b.reviews - a.reviews);
+    if (sort === "featured") r.sort((a, b) => Number(b.featured) - Number(a.featured) || b.id - a.id);
+    if (sort === "newest") r.sort((a, b) => b.id - a.id);
     if (sort === "name") r.sort((a, b) => a.name.localeCompare(b.name));
     return r;
   }, [tools, cat, filter, query, sort]);
@@ -238,8 +232,8 @@ export function BrowsePage() {
             style={{ fontSize: 12, textTransform: "capitalize" }} onClick={() => setFilter(f)}>{f}</button>
         ))}
         <select className="input" style={{ maxWidth: 130, fontSize: 12 }} value={sort} onChange={e => setSort(e.target.value)}>
-          <option value="rating">Top Rated</option>
-          <option value="reviews">Most Reviews</option>
+          <option value="featured">Featured first</option>
+          <option value="newest">Newest first</option>
           <option value="name">A–Z</option>
         </select>
       </div>
@@ -251,7 +245,7 @@ export function BrowsePage() {
 // ── Featured Page ─────────────────────────────────────────────────────────
 export function FeaturedPage() {
   const { tools } = useApp();
-  const featured = tools.filter(t => t.featured).sort((a, b) => b.rating - a.rating);
+  const featured = tools.filter(t => t.featured).sort((a, b) => b.id - a.id);
   return (
     <PageWrap>
       <H1 sub="Hand-picked tools that stand out for quality and usefulness">Featured Tools</H1>

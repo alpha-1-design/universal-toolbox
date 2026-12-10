@@ -11,9 +11,8 @@ import { BlogsPage, BlogPostPage } from "./pages/BlogPages";
 import AboutPage from "./pages/AboutPage";
 import FAQPage from "./pages/FAQPage";
 import PrivacyPage from "./pages/PrivacyPage";
-import UpdatesPage, { UpdatesPopup, TOTAL_TOOLS } from "./pages/UpdatesPage";
+import UpdatesPage, { UpdatesPopup } from "./pages/UpdatesPage";
 import Footer from "./components/Footer";
-import VersionBanner from "./components/VersionBanner";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -83,15 +82,14 @@ function InstallBanner() {
 }
 
 function Layout() {
-  const { sidebarOpen } = useApp();
+  const { sidebarOpen, tools } = useApp();
   const [showPopup, setShowPopup] = React.useState(false);
+  const toolCount = tools.length;
 
   React.useEffect(() => {
     const stored = parseInt(localStorage.getItem("utb_tool_count") || "0");
-    if (stored < TOTAL_TOOLS) {
-      setShowPopup(true);
-    }
-  }, []);
+    if (stored < toolCount) setShowPopup(true);
+  }, [toolCount]);
 
   return (
     <div style={{ display: "flex", height: "100vh", overflow: "hidden", background: "var(--bg)" }}>
@@ -102,7 +100,7 @@ function Layout() {
         className="main-content"
         style={{
           flex: 1, display: "flex", flexDirection: "column", overflow: "hidden",
-          marginLeft: window.innerWidth <= 768 ? 0 : sidebarOpen ? 240 : 0,
+          marginLeft: sidebarOpen ? 248 : 0,
           transition: "margin-left 0.2s cubic-bezier(0.4,0,0.2,1)",
           minWidth: 0,
         }}
@@ -127,11 +125,10 @@ function Layout() {
         <Footer />
       </div>
       <ScrollToTop />
-      <VersionBanner />
       <IframePanel />
       <MobileNav />
       <InstallBanner />
-      {showPopup && <UpdatesPopup onClose={() => setShowPopup(false)} />}
+      {showPopup && <UpdatesPopup count={toolCount} onClose={() => setShowPopup(false)} />}
     </div>
   );
 }

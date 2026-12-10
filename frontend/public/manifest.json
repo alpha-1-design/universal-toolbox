@@ -1,11 +1,11 @@
 {
   "name": "Universal Toolbox",
   "short_name": "Toolbox",
-  "description": "Every tool you'll ever need, in one place. 600+ curated web tools.",
+  "description": "A searchable index of web tools. Save what you use and keep it in your browser.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0d1117",
-  "theme_color": "#0d1117",
+  "background_color": "#f4efe6",
+  "theme_color": "#b64312",
   "orientation": "any",
   "scope": "/",
   "lang": "en",
@@ -17,6 +17,6 @@
   "shortcuts": [
     { "name": "Browse All", "url": "/browse" },
     { "name": "Featured",   "url": "/featured" },
-    { "name": "Bookmarks",  "url": "/bookmarks" }
+    { "name": "Saved",      "url": "/bookmarks" }
   ]
 }

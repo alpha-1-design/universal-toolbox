@@ -8,7 +8,8 @@ import { tools6 } from "./tools6";
 import { tools7 } from "./tools7";
 import { tools8 } from "./tools8";
 import { tools9 } from "./tools9";
+import { tools10 } from "./tools10";
 import { blogs } from "./blogs";
 
-export const tools = [...tools1, ...tools2, ...tools3, ...tools4, ...tools5, ...tools6, ...tools7, ...tools8, ...tools9];
+export const tools = [...tools1, ...tools2, ...tools3, ...tools4, ...tools5, ...tools6, ...tools7, ...tools8, ...tools9, ...tools10];
 export { categories, blogs };
